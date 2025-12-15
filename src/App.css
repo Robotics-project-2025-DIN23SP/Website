@@ -1,0 +1,127 @@
+
+/* App container */
+.app-dark {
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% 0%, #1a1a1d 0%, #0e0e10 60%, #0a0a0b 100%);
+  color: #fff;
+  padding-bottom: 40px;
+}
+
+/* Keep navbar height steady & center content */
+.app-navbar {
+  height: 56px; /* fixed navbar height */
+  padding-block: 0; /* remove vertical padding so height is exact */
+}
+.app-navbar > .container,
+.app-navbar > .container-fluid {
+  height: 100%;
+  display: flex;
+  align-items: center; /* vertical centering */
+}
+
+/* Brand text (not overly bold) */
+.navbar .navbar-brand span {
+  font-size: 1.15rem;
+  font-weight: 500; /* previously 700 */
+  letter-spacing: 0.2px;
+}
+
+/* REMOVED: .orderdesk-logo rules since logo is removed */
+
+/* Status banner spacing and look */
+.status-alert {
+  border: 1px solid #3b3b3b;
+  background-color: #1b1b1d !important;
+  color: #eaeaea;
+}
+
+/* Product cards */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  border-color: #6c757d;
+}
+
+/* Base image canvas */
+.image-canvas {
+  height: 280px; /* default (Product 3) */
+  background: #0f0f10;
+  border-bottom: 1px solid #2a2a2e;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Per-product canvas heights (controls "zoom out") */
+.image-canvas.img-p001 { height: 390px; } /* most zoomed out */
+.image-canvas.img-p002 { height: 390px; } /* a bit zoomed out */
+.image-canvas.img-p003 { height: 390px; } /* perfect, unchanged */
+.image-canvas.img-p004 { height: 390px; } /* zoom out a bit */
+
+/* Fill the canvas completely */
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill box, crop if needed */
+  object-position: center center;
+  filter: saturate(0.95) contrast(1.05);
+  display: block;
+}
+
+/* Tighten body spacing so image gets more room */
+.product-card .card-body {
+  padding-top: 10px;
+  padding-bottom: 14px;
+}
+.product-card .card-title {
+  margin-bottom: 8px;
+}
+
+/* Log card & list */
+.log-card {
+  margin-top: 20px;
+}
+.log-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+/* Scrollbar subtle styling */
+.log-list::-webkit-scrollbar {
+  height: 10px;
+  width: 12px;
+}
+.log-list::-webkit-scrollbar-track {
+  background: #111113;
+}
+.log-list::-webkit-scrollbar-thumb {
+  background-color: #2b2b2f;
+  border-radius: 8px;
+  border: 2px solid #111113;
+}
+
+/* Optional: small screens */
+@media (max-width: 576px) {
+  /* REMOVED: .orderdesk-logo size tweaks */
+  .navbar .navbar-brand span {
+    font-size: 1.05rem;
+  }
+}
+
+/* Apply box-sizing globally */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Full-height layout and dark background */
+html, body, #root {
+  height: 100%;
+  background-color: #0a0a0b;
+  margin: 0;
+  padding: 0;
+}
